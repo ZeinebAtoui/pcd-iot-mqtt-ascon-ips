@@ -1,76 +1,76 @@
-# Sécurisation IoT MQTT par ASCON et IDS basé IA
+# MQTT IoT Security Using ASCON and an AI-Based IDS
 
+## Description
 
-##  Description
+A secure IoT system for **remote ECG monitoring**, featuring:
 
-Système IoT sécurisé pour la **surveillance ECG à distance** avec :
-- Capteur ECG **AD8232** connecté à un **ESP32**
-- Chiffrement léger **ASCON-AEAD128** (Standard NIST 2025)
-- **Model AI** (Random Forest + Isolation Forest) intermédiaire
-- Application web full-stack (Backend Python + Frontend React)
-- Simulateur d'attaques 
+- **AD8232** ECG sensor connected to an **ESP32**
+- Lightweight encryption using **ASCON-AEAD128** (NIST Standard 2025)
+- **AI models** (Random Forest + Isolation Forest) acting as an intermediate security layer
+- Full-stack web application (Python Backend + React Frontend)
+- Attack simulator
 
-##  Architecture
+## Architecture
 
-\`\`\`
+```text
 ESP32 + AD8232 (Publisher)
-         ↓ ASCON-AEAD128
-   topic: iot/sensor/ecg/raw
-         ↓
-   Filtre IA (analyse + filtre)
-         ↓ si données saines
-   topic: iot/sensor/ecg
-         ↓
-   Application full-stack
-   ├─ Backend Python (Flask)
-   ├─ Base SQLite
-   └─ Frontend React
-\`\`\`
+        ↓
+ASCON-AEAD128 Encryption
+        ↓
+topic: iot/sensor/ecg/raw
+        ↓
+AI Filter (Analysis + Filtering)
+        ↓
+If data is considered safe:
+topic: iot/sensor/ecg
+        ↓
+Full-Stack Application
+        ├── Python Backend (Flask)
+        ├── SQLite Database
+        └── React Frontend
+```
 
-## Innovation : Le modèle IA pour detection des attaques 
+## Innovation: AI-Based Attack Detection Model
 
-Le modèle IA fait office de **filtre** entre le capteur et l'application : il analyse chaque message ECG, détecte les attaques (DoS, MitM, Bruteforce, anomalies) et ne laisse passer que les données saines vers l'application finale.
+The AI model acts as a **filter** between the sensor and the application. It analyzes each ECG message, detects attacks (DoS, MitM, Brute Force, and anomalies), and only allows legitimate data to reach the final application.
 
-##  Structure du projet
+## Project Structure
 
-\`\`\`
+```text
 proj1/
-├── src/                          
-│   ├── main.cpp                  
-│   ├── ascon.h / ascon.cpp      
-│   ├── test.h                    
-│   ├── ascon.py                  
-│   ├── subscriber.py             
-│   └── ecg_monitor.py            
-│
-├── model/                        
-│   ├── data/                     
-│   ├── models/                   
-│   ├── src/                      
-│   └── logs/                     
-├── pcd-ecg-security-main/        
-│   ├── main.py                   
-│   ├── ecg.db                    
-│   ├── ascon.py                  
-│   ├── frontend-ecg/             
-│   └── requirements.txt
-│
-├── attack_simulator.py           
-├── platformio.ini                
-└── README.md
-\`\`\`
+├── src/
+│   ├── main.cpp
+│   ├── ascon.h / ascon.cpp
+│   ├── test.h
+│   ├── ascon.py
+│   ├── subscriber.py
+│   └── ecg_monitor.py
+├── model/
+├── data/
+├── models/
+├── src/
+└── logs/
 
+pcd-ecg-security-main/
+├── main.py
+├── ecg.db
+├── ascon.py
+├── frontend-ecg/
+├── requirements.txt
+└── attack_simulator.py
 
+platformio.ini
+README.md
+```
 
-### Prérequis
+### Requirements
+
 - Ubuntu 22.04+
 - Python 3.12+
 - Node.js 18+
-- VS Code + extension PlatformIO
-- ESP32 + AD8232 + électrodes
+- VS Code + PlatformIO extension
+- ESP32 + AD8232 + electrodes
 
+## License
 
-## Licence
-
-Ce projet est sous licence MIT - voir [LICENSE](LICENSE) pour plus de détails.
-# pcd-iot-mqtt-ascon-ips
+This project is licensed under the MIT License. See [LICENSE](https://github.com/ZeinebAtoui/pcd-iot-mqtt-ascon-ips/blob/main/LICENSE) for more details.
